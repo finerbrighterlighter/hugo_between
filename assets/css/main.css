@@ -151,6 +151,7 @@ html:lang(my) .masthead-name{font-size:1.2rem}
 .voice-l .kicker,.voice-l h2,.voice-l ul,.voice-l ol{text-align:right}
 .voice-l .bib li{grid-template-columns:1fr auto}
 .voice-l .citeyears-years{justify-content:flex-end}
+@media (min-width:960px){.voice-l .citeyears{--h:11rem}}
 .voice-r{text-align:left}
 .row-full{grid-column:1/3;text-align:center;position:relative}
 .voice h2{font-size:var(--fs-h2);margin-bottom:.9rem}

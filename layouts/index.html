@@ -153,10 +153,10 @@
         <div class="citeyears-scroll"><ol class="citeyears-years"></ol></div>
         <figcaption class="meta" id="citeyears-cap" data-base="{{ i18n "citeyears_caption" }}">{{ i18n "citeyears_caption" }}</figcaption>
       </figure>
+      <p>{{ partial "collab-summary.html" . }}</p>
     </div>
     <div class="voice voice-r">
       <h2 class="kicker">{{ i18n "k_published" }}</h2>
-      <p>{{ partial "collab-summary.html" . }}</p>
       <ol class="bib">
         {{- range first (.Site.Params.recentWorksLimit | default 4) (sort $works "Date" "desc") }}
         {{ partial "bib-entry.html" (dict "page" . "authors" false "sources" false "search" false) }}
