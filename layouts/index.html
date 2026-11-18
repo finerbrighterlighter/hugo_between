@@ -140,6 +140,7 @@
   <section class="row" id="working" data-section="{{ i18n "nav_sec_current" }}">
     <div class="voice voice-l">
       <h2 class="kicker">{{ i18n "k_cited" }}</h2>
+      <p>{{ partial "collab-summary.html" . }}</p>
       {{- /* The paragraph stays hidden until openalex.js has an answer, so the href below
              is only a fallback: the module replaces it with the canonical author URL that
              the API returns (`id`). OpenAlex resolves an `orcid:` prefixed identifier, so
@@ -153,7 +154,6 @@
         <div class="citeyears-scroll"><ol class="citeyears-years"></ol></div>
         <figcaption class="meta" id="citeyears-cap" data-base="{{ i18n "citeyears_caption" }}">{{ i18n "citeyears_caption" }}</figcaption>
       </figure>
-      <p>{{ partial "collab-summary.html" . }}</p>
     </div>
     <div class="voice voice-r">
       <h2 class="kicker">{{ i18n "k_published" }}</h2>
