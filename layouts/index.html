@@ -10,7 +10,6 @@
        they would sit above the English posts under a 2026 date. */ -}}
 {{- if ne $lang "mm" -}}{{- $posts = where $posts "Params.archive" "ne" true -}}{{- end -}}
 {{- if not $posts -}}{{- $posts = where (where $enSite.RegularPages "Section" "posts") "Params.private" "ne" true -}}{{- end -}}
-{{- $about := .Site.GetPage "/about" -}}
 
 <div class="spine">
 
@@ -135,19 +134,12 @@
     {{ partial "authorship-chart.html" . }}
   </section>
 
-  {{- /* Working on | Published */ -}}
+  {{- /* Cited | Recent output. The left column holds the citation figure and the
+         right column holds the list of recent works. The left column stays empty
+         except for its kicker when OpenAlex does not answer. */ -}}
   <section class="row" id="working" data-section="{{ i18n "nav_sec_current" }}">
     <div class="voice voice-l">
-      <h2 class="kicker">{{ i18n "k_working" }}</h2>
-      <ul class="projects">
-        {{- range first (.Site.Params.homeProjectsLimit | default 3) $hp.projects.assignments }}
-        <li>{{ if .link }}<a href="{{ .link }}" target="_blank" rel="noreferrer noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}<span class="role">{{ .role }}</span></li>
-        {{- end }}
-      </ul>
-      {{ with $about }}<a class="more" href="{{ .RelPermalink }}#projects">{{ i18n "k_projects" }}</a>{{ end }}
-    </div>
-    <div class="voice voice-r">
-      <h2 class="kicker">{{ i18n "k_published" }}</h2>
+      <h2 class="kicker">{{ i18n "k_cited" }}</h2>
       {{- /* The paragraph stays hidden until openalex.js has an answer, so the href below
              is only a fallback: the module replaces it with the canonical author URL that
              the API returns (`id`). OpenAlex resolves an `orcid:` prefixed identifier, so
@@ -161,6 +153,9 @@
         <div class="citeyears-scroll"><ol class="citeyears-years"></ol></div>
         <figcaption class="meta" id="citeyears-cap" data-base="{{ i18n "citeyears_caption" }}">{{ i18n "citeyears_caption" }}</figcaption>
       </figure>
+    </div>
+    <div class="voice voice-r">
+      <h2 class="kicker">{{ i18n "k_published" }}</h2>
       <p>{{ partial "collab-summary.html" . }}</p>
       <ol class="bib">
         {{- range first (.Site.Params.recentWorksLimit | default 4) (sort $works "Date" "desc") }}

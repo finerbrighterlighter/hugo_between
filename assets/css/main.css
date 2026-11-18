@@ -150,6 +150,7 @@ html:lang(my) .masthead-name{font-size:1.2rem}
 .voice-l{text-align:right}
 .voice-l .kicker,.voice-l h2,.voice-l ul,.voice-l ol{text-align:right}
 .voice-l .bib li{grid-template-columns:1fr auto}
+.voice-l .citeyears-years{justify-content:flex-end}
 .voice-r{text-align:left}
 .row-full{grid-column:1/3;text-align:center;position:relative}
 .voice h2{font-size:var(--fs-h2);margin-bottom:.9rem}
@@ -615,6 +616,7 @@ html:lang(my) .balloon-row{font-size:1rem;line-height:1.8}
   .voice-l p{margin-left:0}
   .voice-l .bib li{grid-template-columns:auto 1fr}
   .voice-l .bib .year{order:0;text-align:left}
+  .voice-l .citeyears-years{justify-content:flex-start}
   .voice-l .covers{justify-content:start}
   .row-full{grid-column:1;text-align:left}
   /* Portrait sits astride the top of the spine: the line enters the circle
@@ -630,7 +632,7 @@ html:lang(my) .balloon-row{font-size:1rem;line-height:1.8}
   .more{margin-top:.8rem}
 }
 @media (max-width:699px){
-  .home .chron-details p:nth-child(n+2),.home .bib li:nth-child(n+4),.home .datelist li:nth-child(n+3),.home .projects li:nth-child(n+3){display:none}
+  .home .chron-details p:nth-child(n+2),.home .bib li:nth-child(n+4),.home .datelist li:nth-child(n+3){display:none}
   .lately-row{max-width:none}
   .hero{display:none}
   .home .intro{display:grid}
