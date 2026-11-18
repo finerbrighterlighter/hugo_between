@@ -60,9 +60,8 @@ JS appends `<li>` items:
 Server HTML:
 ```html
 <p id="metrics" data-openalex-author="A…" hidden>
-  Cited <span data-metric="cited_by_count">—</span> times across
-  <span data-metric="works_count">—</span> indexed works, h-index <span data-metric="h_index">—</span>,
-  i10-index <span data-metric="i10_index">—</span> (OpenAlex).
+  <a data-openalex-link href="…">OpenAlex</a> lists <span data-metric="works_count">—</span> of my works,
+  cited <span data-metric="cited_by_count">—</span> times in all, for an h-index of <span data-metric="h_index">—</span>.
 </p>
 ```
 Fill the spans (locale-formatted integers) and remove `hidden`. Author id: use the same author lookup the old openalex.js uses

@@ -145,7 +145,7 @@
              is only a fallback: the module replaces it with the canonical author URL that
              the API returns (`id`). OpenAlex resolves an `orcid:` prefixed identifier, so
              the fallback still lands on the right page if the id is ever missing. */ -}}
-      <p id="metrics" data-openalex-author="{{ $hp.sidebar.orcid }}" hidden>Cited <span data-metric="cited_by_count">—</span> times across <span data-metric="works_count">—</span> indexed works, h-index <span data-metric="h_index">—</span> (<a data-openalex-link href="https://openalex.org/orcid:{{ $hp.sidebar.orcid }}" target="_blank" rel="noreferrer noopener">OpenAlex</a>).</p>
+      <p id="metrics" data-openalex-author="{{ $hp.sidebar.orcid }}" hidden><a data-openalex-link href="https://openalex.org/orcid:{{ $hp.sidebar.orcid }}" target="_blank" rel="noreferrer noopener">OpenAlex</a> lists <span data-metric="works_count">—</span> of my works, cited <span data-metric="cited_by_count">—</span> times in all, for an h-index of <span data-metric="h_index">—</span>.</p>
       {{- /* Citations per year, binned by the year the CITING paper appeared. OpenAlex's
              own counts_by_year bins by the cited paper's year, which is why the old chart
              read wrong; openalex.js counts the citing works itself. Filled and unhidden
