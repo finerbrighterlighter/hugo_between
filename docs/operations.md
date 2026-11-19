@@ -195,7 +195,7 @@ site loads no fonts from anyone's network. If you add one, add it to `LICENSE` a
 
 Keys live in `.env`, which is gitignored, and are templated into the browser by `assets/js/config.js`.
 
-The Unsplash and Last.fm keys are ordinary public client keys. **The Simkl token is a bearer token and is
+The Unsplash key is an ordinary public client key. **The Simkl token is a bearer token and is
 public by design** — see `docs/accepted-risks.md`. Rotating it does not make it private; a new token is public
 the moment it deploys. Keep its scopes read-only, and do not reuse it anywhere else.
 

@@ -16,7 +16,7 @@ const failures = [];
 const check = (label, cond, detail = '') => { if (!cond) failures.push(`${label}${detail ? ': ' + detail : ''}`); };
 
 // Live third-party panels and the analytics beacon may fail without keys or network.
-const EXTERNAL = /(api\.simkl\.com|ws\.audioscrobbler\.com|api\.unsplash\.com|images\.unsplash\.com|graphql\.anilist\.co|api\.openalex\.org|openalex\.org|doi\.org|gc\.zgo\.at|goatcounter|stats\.htunteza\.com)/i;
+const EXTERNAL = /(api\.simkl\.com|api\.listenbrainz\.org|api\.unsplash\.com|images\.unsplash\.com|graphql\.anilist\.co|api\.openalex\.org|openalex\.org|doi\.org|gc\.zgo\.at|goatcounter|stats\.htunteza\.com)/i;
 const ORIGIN = new URL(B).origin;
 const sameOrigin = u => { try { return new URL(u).origin === ORIGIN; } catch (e) { return false; } };
 // "3 of 16 works" → { shown: 3, total: 16 }

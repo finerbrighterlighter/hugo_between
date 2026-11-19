@@ -18,15 +18,15 @@ Rules
 - Text you render is sentence case, plain prose. No ALL CAPS, no "·" joins, no "→".
 
 ## config.js (assets/js/config.js)
-Same shape as the old one (`window.CONFIG = {...}`) with keys: `unsplashKey`, `lastfmKey`, `simklClientId`, `simklToken`,
-`cacheTTLMinutes`, `screenLimit`, `mangaLimit` (new, default 6), `photoLimit` (new, default 6), `lastfmUser`, `anilistUser`, `unsplashUser`.
+Same shape as the old one (`window.CONFIG = {...}`) with keys: `unsplashKey`, `simklClientId`, `simklToken`,
+`cacheTTLMinutes`, `screenLimit`, `mangaLimit` (new, default 6), `photoLimit` (new, default 6), `listenbrainzUser`, `anilistUser`, `unsplashUser`.
 Look at the old config.js for how env vars are templated (`getenv "HUGO_..."`) and keep the same env var names.
 Usernames: take the values currently hard-coded inside the old lastFM.js / anilist.js / unsplash.js and move them to
 `site.Params` reads in config.js (`site.Params.lastfmUser` etc.) with the old hard-coded values as `default`.
 
 ## Home page — "Meanwhile" section (live, browser-side)
 
-### `#now-playing` (lastFM.js)
+### `#now-playing` (listenBrainz.js)
 Server HTML:
 ```html
 <p id="now-playing" data-fallback="…">Listening: <span class="np-track">—</span></p>

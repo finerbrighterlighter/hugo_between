@@ -26,8 +26,8 @@ that guards nothing sensitive.
   ships.
 - Rotating the token does not improve anything by itself. A new token is public the moment it is deployed.
 
-The Unsplash and Last.fm keys in the same file are ordinary public client keys, intended by those APIs to be
-visible in client code. They are not part of this decision.
+The Unsplash key in the same file is an ordinary public client key, intended by that API to be
+visible in client code. It is not part of this decision.
 
 ## 2. The protected transcripts are a deterrent, not access control
 

@@ -4,10 +4,10 @@ All files are vanilla ES modules loaded with `type="module"`; each one self-gate
 
 | File | Root selector | Source / API | Notes |
 | --- | --- | --- | --- |
-| `assets/js/config.js` | — | Hugo `getenv` + `site.Params` | Templated by js.Build; sets `window.CONFIG`. Keys: `unsplashKey`, `lastfmKey`, `simklClientId`, `simklToken`, `cacheTTLMinutes`, `screenLimit`, `mangaLimit`, `photoLimit`, `lastfmUser`, `anilistUser`, `unsplashUser`. |
+| `assets/js/config.js` | — | Hugo `getenv` + `site.Params` | Templated by js.Build; sets `window.CONFIG`. Keys: `unsplashKey`, `simklClientId`, `simklToken`, `cacheTTLMinutes`, `screenLimit`, `mangaLimit`, `photoLimit`, `lastfmUser`, `anilistUser`, `unsplashUser`. |
 | `static/js/cache.js` | — | localStorage | `getCache`, `setCache`, `clearCache`, `clearSiteStorage`, `listCacheEntries`. Entries under `cache:`; the preferences `theme` and `lang` never touched. |
 | `static/js/covers.js` | — | — | Shared `<li class="cover">` renderer for the three strips; `renderCovers`, `showEmpty`, `limitFor`. |
-| `static/js/lastFM.js` | `#now-playing` | Last.fm `user.getrecenttracks` | One sentence, `data-state="playing|recent"`, polls every 30 s, not cached. |
+| `static/js/listenBrainz.js` | `#now-playing` | ListenBrainz `playing-now`, then `listens?count=1` (no key) | One sentence, `data-state="playing|recent"`, polls every 30 s, not cached. |
 | `static/js/anilist.js` | `#strip-manga` | AniList GraphQL | Recent manga (all statuses except planning), `Chapter n [of total]`. |
 | `static/js/simkl.js` | `#strip-screen` | Simkl `/sync/all-items`, `/anime/{id}` | 14-day window first, full library when under limit; simkl.in `_c` posters. |
 | `static/js/unsplash.js` | `#strip-photos` | Unsplash `/users/{user}/photos` | Latest uploads; meta = location or upload month. |
