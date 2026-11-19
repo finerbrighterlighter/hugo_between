@@ -32,9 +32,3 @@ simkl.com                 # 403 on the marketing site (api.simkl.com is checked 
 openalex.org/works        # 403 on the web UI; the api.openalex.org origin is checked separately
 www.bangkokbank.com       # never answers this checker; times out at 15s
 
-# --- known flappers, deliberately NOT allowlisted ---
-# last.fm answers a nonstandard HTTP 600 to roughly one playlist per run, and a
-# different one each time; fetched on its own every playlist returns 200. If the
-# noise becomes tiresome, uncomment the line below - but note that a genuinely
-# deleted playlist would then go unreported, which is the thing worth catching.
-# www.last.fm/user/fibrili/playlists/

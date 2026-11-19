@@ -180,7 +180,7 @@
     <div class="voice voice-r">
       <h2 class="kicker">{{ i18n "k_lately" }}</h2>
       <p id="now-playing" data-fallback="{{ i18n "now_playing_fallback" }}">{{ i18n "now_playing_fallback" }}</p>
-      <p class="meta"><a href="https://listenbrainz.org/user/{{ site.Params.listenbrainzUser | default "fibrili" }}/playlists/" target="_blank" rel="noreferrer noopener">{{ i18n "listening_archive" }}</a></p>
+      <p class="meta"><a href="{{ hugo.Data.playlists.link }}" target="_blank" rel="noreferrer noopener">{{ i18n "listening_archive" }}</a></p>
       <div class="lately-row">
         <div class="lately-item">
           <p class="meta">{{ i18n "manga_label" }}</p>

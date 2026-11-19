@@ -99,7 +99,7 @@ const PAGES = [
     page.on('console', m => {
       const t = m.text();
       if (/Content Security Policy|Refused to/.test(t)) csp.push(t.slice(0, 200));
-      else if (m.type() === 'error' && !/40[013]|LastFM|Unsplash|GitHub/.test(t)) errors.push(t.slice(0, 160));
+      else if (m.type() === 'error' && !/40[013]|ListenBrainz|Unsplash|GitHub/.test(t)) errors.push(t.slice(0, 160));
     });
     page.on('pageerror', e => errors.push('PAGEERROR ' + String(e).slice(0, 160)));
     page.on('requestfailed', r => failed.push(r.url().slice(0, 100) + ' ' + (r.failure()?.errorText || '')));

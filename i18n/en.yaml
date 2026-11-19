@@ -126,7 +126,7 @@ k_lately: "Lately"
 k_offduty: "Off duty"
 offduty_blood: "I donate blood when I can; the centres and records are on the blood page."
 offduty_photos: "Some photographs are on Unsplash."
-offduty_music: "Most-played tracks, year by year, from Last.fm."
+offduty_music: "Most-played tracks, year by year, on ListenBrainz."
 offduty_reading: "Reading and watching are logged on AniList and Simkl."
 feed_works: "Works feed (RSS)"
 mm_font_neat: "Neat Burmese script"
@@ -223,7 +223,7 @@ citeyears_top: "Most cited: {{ .title }} ({{ .n }})"
 # The IELTS chart on the About page. The lead is the point of the chart: without it
 # the numbers read as a credential rather than as an observation about measurement.
 # The first cover in the playlist strip: the year in progress, which has no
-# Last.fm playlist yet and links into the library filtered to it instead.
+# playlist yet and links to this year's ListenBrainz stats instead.
 playlist_ongoing: "Most Played {{ .year }} (so far)"
 ielts_lead: "The same English test, sat {{ .n }} times across {{ .years }} years. Expensive data points, so here they are."
 ielts_listening: "Listening"
