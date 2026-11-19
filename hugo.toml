@@ -50,7 +50,8 @@ buildFuture = true
   # a country or a city; `timezone` is the IANA zone that decides the actual time.
   timezone = "Asia/Bangkok"
   place = "Thailand"
-  lastfmUser = "fibrili"
+  lastfmUser = "fibrili"        # Last.fm profile + yearly library links (no API)
+  listenbrainzUser = "fibrili"  # now-playing sentence (listenBrainz.js)
   goatcounter = "https://stats.htunteza.com/count"
 
 [[params.nav]]

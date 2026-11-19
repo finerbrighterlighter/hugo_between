@@ -52,7 +52,7 @@ site, not a product page.
 ## Data
 
 Publication metadata and citation counts come from **OpenAlex**, **Crossref**, **DataCite** and **PubMed**.
-The "Lately" panels read from **AniList**, **Simkl**, **Last.fm** and **Unsplash**. None of these endorse
+The "Lately" panels read from **AniList**, **Simkl**, **ListenBrainz** and **Unsplash**. None of these endorse
 anything here; they are simply where the numbers come from.
 
 ## Institutional marks

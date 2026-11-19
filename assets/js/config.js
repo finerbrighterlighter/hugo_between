@@ -4,14 +4,13 @@
    adding any key here that guards something that matters. */
 window.CONFIG = {
   unsplashKey: "{{ getenv "HUGO_UNSPLASH_KEY" }}",
-  lastfmKey: "{{ getenv "HUGO_LASTFM_KEY" }}",
   simklClientId: "{{ getenv "HUGO_SIMKL_CLIENT_ID" }}",
   simklToken: "{{ getenv "HUGO_SIMKL_TOKEN" }}",
   cacheTTLMinutes: {{ site.Params.cacheTTLMinutes | default 60 }},
   screenLimit: {{ site.Params.screenLimit | default 10 }},
   mangaLimit: {{ site.Params.mangaLimit | default 6 }},
   photoLimit: {{ site.Params.photoLimit | default 6 }},
-  lastfmUser: "{{ site.Params.lastfmUser | default "fibrili" }}",
+  listenbrainzUser: "{{ site.Params.listenbrainzUser | default "fibrili" }}",
   anilistUser: "{{ site.Params.anilistUser | default "finer" }}",
   unsplashUser: "{{ site.Params.unsplashUser | default "finerbrighterlighter" }}"
 };

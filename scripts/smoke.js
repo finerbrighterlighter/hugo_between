@@ -10,7 +10,7 @@ const check = (label, cond, detail = '') => { if (!cond) failures.push(`${label}
 // Live third-party panels (Last.fm, Simkl, Unsplash, AniList, OpenAlex, doi.org)
 // and the analytics beacon are allowed to fail: no API keys in CI, no network in
 // some environments. Their console noise and request failures are not site bugs.
-const EXTERNAL = /(api\.simkl\.com|ws\.audioscrobbler\.com|api\.unsplash\.com|images\.unsplash\.com|graphql\.anilist\.co|api\.openalex\.org|openalex\.org|doi\.org|gc\.zgo\.at|goatcounter|stats\.htunteza\.com)/i;
+const EXTERNAL = /(api\.simkl\.com|api\.listenbrainz\.org|api\.unsplash\.com|images\.unsplash\.com|graphql\.anilist\.co|api\.openalex\.org|openalex\.org|doi\.org|gc\.zgo\.at|goatcounter|stats\.htunteza\.com)/i;
 const ORIGIN = new URL(BASE).origin;
 const sameOrigin = u => { try { return new URL(u).origin === ORIGIN; } catch (e) { return false; } };
 // "3 of 16 works" → { shown: 3, total: 16 }
@@ -30,7 +30,7 @@ const parseCount = t => { const m = /(\d+)\s+of\s+(\d+)/.exec(t || ''); return m
   await page.goto(BASE + '/', { waitUntil: 'networkidle2' }); await sleep(2500);
   const nowPlaying = await page.$eval('#now-playing', e => e.textContent.trim());
   out.push('now-playing: ' + nowPlaying.slice(0,90));
-  // Content depends on the Last.fm key, so only assert the module rendered something.
+  // Content depends on the ListenBrainz listens, so only assert the module rendered something.
   check('now-playing empty', nowPlaying.length > 0);
   for (const id of ['strip-manga','strip-screen','strip-photos']) {
     const n = await page.$$eval('#'+id+' li', l => l.length);
