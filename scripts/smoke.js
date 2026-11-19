@@ -10,7 +10,7 @@ const check = (label, cond, detail = '') => { if (!cond) failures.push(`${label}
 // Live third-party panels (ListenBrainz, Simkl, Unsplash, AniList, OpenAlex, doi.org)
 // and the analytics beacon are allowed to fail: no API keys in CI, no network in
 // some environments. Their console noise and request failures are not site bugs.
-const EXTERNAL = /(api\.simkl\.com|api\.listenbrainz\.org|api\.unsplash\.com|images\.unsplash\.com|graphql\.anilist\.co|api\.openalex\.org|openalex\.org|doi\.org|gc\.zgo\.at|goatcounter|stats\.htunteza\.com)/i;
+const EXTERNAL = /(api\.simkl\.com|api\.listenbrainz\.org|music\.htunteza\.com|api\.unsplash\.com|images\.unsplash\.com|graphql\.anilist\.co|api\.openalex\.org|openalex\.org|doi\.org|gc\.zgo\.at|goatcounter|stats\.htunteza\.com)/i;
 const ORIGIN = new URL(BASE).origin;
 const sameOrigin = u => { try { return new URL(u).origin === ORIGIN; } catch (e) { return false; } };
 // "3 of 16 works" → { shown: 3, total: 16 }

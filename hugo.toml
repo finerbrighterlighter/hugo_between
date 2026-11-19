@@ -51,6 +51,7 @@ buildFuture = true
   timezone = "Asia/Bangkok"
   place = "Thailand"
   listenbrainzUser = "fibrili"  # now-playing sentence (listenBrainz.js)
+  musicUrl = "https://music.htunteza.com"  # Koito stats: "Lately" link + now-playing fallback
   goatcounter = "https://stats.htunteza.com/count"
 
 [[params.nav]]

@@ -32,7 +32,8 @@ Server HTML:
 <p id="now-playing" data-fallback="…">Listening: <span class="np-track">—</span></p>
 ```
 On success, replace the element's content with one sentence, e.g.
-`Listening to <a href="{trackUrl}">{track}</a> by {artist}` + `<span class="np-when">, now</span>` or `, {n} minutes ago` / `, yesterday`.
+`Listening to <a href="{trackUrl}">{track}</a> by {artist}<span class="np-when">, now</span>` while a track plays, else
+`Last listened to <a href="{trackUrl}">{track}</a> by {artist}<span class="np-when">, {n} hours ago</span>` (or minutes / yesterday / a date).
 Set `data-state="playing"` when now playing else `data-state="recent"`. Playlists are rendered by Hugo, not JS.
 
 ### Cover strips: `#strip-manga` (anilist.js), `#strip-screen` (simkl.js), `#strip-photos` (unsplash.js)

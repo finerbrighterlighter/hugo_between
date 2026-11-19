@@ -11,6 +11,7 @@ window.CONFIG = {
   mangaLimit: {{ site.Params.mangaLimit | default 6 }},
   photoLimit: {{ site.Params.photoLimit | default 6 }},
   listenbrainzUser: "{{ site.Params.listenbrainzUser | default "fibrili" }}",
+  koitoUrl: "{{ site.Params.musicUrl | default "https://music.htunteza.com" }}",
   anilistUser: "{{ site.Params.anilistUser | default "finer" }}",
   unsplashUser: "{{ site.Params.unsplashUser | default "finerbrighterlighter" }}"
 };
