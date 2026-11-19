@@ -23,23 +23,6 @@
       <h2 id="off-duty">{{ i18n "k_offduty" }}</h2>
       {{ partial "ielts-chart.html" . }}
       <p>{{ i18n "offduty_blood" | replaceRE "(blood page|သွေးစာမျက်နှာ)" (printf `<a href="%s">$1</a>` ("/blood/" | relLangURL)) | safeHTML }} {{ i18n "offduty_photos" | replaceRE "Unsplash" `<a href="https://unsplash.com/@finerbrighterlighter" target="_blank" rel="noreferrer noopener">Unsplash</a>` | safeHTML }} {{ i18n "offduty_reading" | replaceRE "AniList" `<a href="https://anilist.co/user/finer" target="_blank" rel="noreferrer noopener">AniList</a>` | replaceRE "Simkl" `<a href="https://simkl.com/" target="_blank" rel="noreferrer noopener">Simkl</a>` | safeHTML }}</p>
-      {{- with hugo.Data.playlists }}
-      <p class="meta">{{ i18n "offduty_music" | replaceRE "ListenBrainz" (printf `<a href="%s" target="_blank" rel="noreferrer noopener">ListenBrainz</a>` .link) | safeHTML }}</p>
-      <ul class="covers square" aria-label="{{ .title }}">
-        {{- /* The year in progress has no playlist yet — the yearly playlist is
-               made in January — so it is a link to this year's ListenBrainz
-               stats, which rank the same tracks the playlist will be made from. It drops out
-               of its own accord once data/playlists.yml gains an entry for the
-               year, so January needs no edit here. */ -}}
-        {{- $y := now.Year -}}
-        {{- if not (where .items "year" $y) }}
-        <li class="cover"><a href="https://listenbrainz.org/user/{{ site.Params.listenbrainzUser }}/stats/?range=this_year" target="_blank" rel="noreferrer noopener">{{ partial "playlist-cover.html" (dict "image" "replay_this_year.webp" "title" (i18n "playlist_ongoing" (dict "year" $y))) }}<span class="cover-title">{{ i18n "playlist_ongoing" (dict "year" $y) }}</span></a></li>
-        {{- end }}
-        {{- range .items }}
-        <li class="cover"><a href="{{ .url }}" target="_blank" rel="noreferrer noopener">{{ partial "playlist-cover.html" (dict "image" .image "title" .title) }}<span class="cover-title">{{ .title }}</span></a></li>
-        {{- end }}
-      </ul>
-      {{- end }}
     </div>
     <aside class="margin">
       <div>

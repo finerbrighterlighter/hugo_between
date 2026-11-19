@@ -9,7 +9,7 @@
  *   1. ListenBrainz: playing-now, then listens?count=1
  *   2. Koito (music.htunteza.com, same plays via multi-scrobbler): used when
  *      ListenBrainz fails — its API sometimes answers without a CORS header.
- * If both fail, the server-rendered fallback text stays. Playlists are rendered by Hugo.
+ * If both fail, the server-rendered fallback text stays.
  * Moved off Last.fm 2026-11: Last.fm API keys need a paid Pro plan from 2026-12-01.
  */
 
