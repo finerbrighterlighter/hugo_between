@@ -5,10 +5,12 @@
  * changes too often):
  *   playing now  -> "Listening to <track> by <artist>, now"
  *   otherwise    -> "Last listened to <track> by <artist>, 6 hours ago"
- * Sources, in order (both public read APIs, no key):
- *   1. ListenBrainz: playing-now, then listens?count=1
- *   2. Koito (music.htunteza.com, same plays via multi-scrobbler): used when
- *      ListenBrainz fails — its API sometimes answers without a CORS header.
+ * Sources, in order (both public read APIs, no key; same plays via multi-scrobbler):
+ *   1. Koito (music.htunteza.com, our server): now-playing, then the latest listen.
+ *   2. ListenBrainz: playing-now, then listens?count=1. Used when Koito fails.
+ *      Not first: its API sometimes answers without a CORS header (2026-11-19).
+ * Track link: the MusicBrainz recording when the source knows its ID, else the
+ * Koito track page (or music.htunteza.com for a ListenBrainz play without an ID).
  * If both fail, the server-rendered fallback text stays.
  * Moved off Last.fm 2026-11: Last.fm API keys need a paid Pro plan from 2026-12-01.
  */
@@ -65,10 +67,13 @@ if (element) {
 
   function fromKoito(track, time, nowPlaying) {
     if (!track?.title) return null;
+    const mbid = track.musicbrainz_id;
     return {
       track: track.title,
       artist: (track.artists || []).map((a) => a.name).join(", "),
-      url: track.id ? `${KOITO}/track/${track.id}` : KOITO,
+      url: mbid
+        ? `https://musicbrainz.org/recording/${encodeURIComponent(mbid)}`
+        : track.id ? `${KOITO}/track/${track.id}` : KOITO,
       uts: time ? Date.parse(time) / 1000 : NaN,
       nowPlaying,
     };
@@ -78,7 +83,15 @@ if (element) {
     const now = await getJSON(`${KOITO}/apis/web/v1/now-playing`);
     if (now?.currently_playing) return fromKoito(now.track, null, true);
     const item = (await getJSON(`${KOITO}/apis/web/v1/listens?period=all_time&limit=1`))?.items?.[0];
-    return fromKoito(item?.track, item?.time, false);
+    if (!item?.track) return null;
+    // A listen carries no MusicBrainz ID; the track record does. Without it, link to Koito.
+    let track = item.track;
+    try {
+      track = { ...track, ...(await getJSON(`${KOITO}/apis/web/v1/track/${track.id}`)) };
+    } catch (err) {
+      console.debug("now-playing: Koito track details failed", err);
+    }
+    return fromKoito(track, item.time, false);
   }
 
   function render(play) {
@@ -103,7 +116,7 @@ if (element) {
   }
 
   async function update() {
-    for (const source of [listenBrainz, koito]) {
+    for (const source of [koito, listenBrainz]) {
       try {
         return render(await source());
       } catch (err) {
