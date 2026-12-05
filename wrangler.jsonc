@@ -4,6 +4,9 @@
   // Headers and redirects live in static/_headers and static/_redirects.
   "name": "hugo-between",
   "compatibility_date": "2026-10-20",
+  // No public workers.dev copy and no preview URLs (crossover plan R5, 2026-12-05).
+  "workers_dev": false,
+  "preview_urls": false,
   "build": {
     "command": "chmod a+x build.sh && ./build.sh"
   },
