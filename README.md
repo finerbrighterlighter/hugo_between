@@ -4,7 +4,8 @@
 
 <h1 align="center">hugo_between</h1>
 
-<p align="center">The source of htunteza.com: one page, two voices.</p>
+<p align="center">The old htunteza.com: one page, two voices.<br>
+  Now at archive.htunteza.com, to retire in the coming weeks.</p>
 
 <p align="center">
   <a href="https://gohugo.io/"><img src="https://img.shields.io/badge/hugo-0.168%20extended-FF4088?logo=hugo&logoColor=white" alt="Hugo 0.168 extended"></a>
@@ -12,7 +13,8 @@
   <img src="https://img.shields.io/badge/languages-English%20%C2%B7%20Burmese-5b5f66" alt="Languages: English and Burmese">
   <img src="https://img.shields.io/badge/a11y-WCAG%202.1%20AA-1b1d20" alt="Accessibility: WCAG 2.1 AA, checked by the QC gate">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-CC%20BY%204.0-1b1d20" alt="Licence: CC BY 4.0"></a>
-  <a href="https://htunteza.com"><img src="https://img.shields.io/badge/live-htunteza.com-8a5a0c" alt="Live: htunteza.com"></a>
+  <a href="https://archive.htunteza.com"><img src="https://img.shields.io/badge/archive-archive.htunteza.com-8a5a0c" alt="Archive: archive.htunteza.com"></a>
+  <img src="https://img.shields.io/badge/status-retiring-5b5f66" alt="Status: retiring">
   <a href="https://github.com/finerbrighterlighter/hugo_between/commits"><img src="https://img.shields.io/github/last-commit/finerbrighterlighter/hugo_between" alt="Last commit"></a>
 </p>
 
