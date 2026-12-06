@@ -18,13 +18,18 @@
   <a href="https://github.com/finerbrighterlighter/hugo_between/commits"><img src="https://img.shields.io/github/last-commit/finerbrighterlighter/hugo_between" alt="Last commit"></a>
 </p>
 
-Personal website of Htun Teza, rebuilt in 2026 as an editorial two-voice page (see `docs/design.md`).
-Hugo 0.168 (pinned in `build.sh`), no theme, no build step beyond Hugo's own pipes. Hosted on Cloudflare
-Workers static assets (`wrangler.jsonc`).
+This repository holds the personal website of Htun Teza. The 2026 rebuild is an editorial page with two voices (`docs/design.md`). The site uses Hugo 0.168 with no theme. `build.sh` pins the Hugo version. Hugo's own pipes do all the asset work, so there is no other build step. Cloudflare Workers static assets serve the site (`wrangler.jsonc`).
 
-**[docs/operations.md](docs/operations.md) is the task-first guide**: how to add a post or a paper, put an
-institution mark on a work, gate a document, add an external script, read a QC failure, and push this
-repository to GitHub for the first time.
+Use [docs/operations.md](docs/operations.md) for tasks. It tells you how to:
+
+- add a post or a paper,
+- put an institution mark on a work,
+- gate a document,
+- add an external script,
+- read a QC failure,
+- push this repository to GitHub for the first time.
+
+## Quick start
 
 ```bash
 cp .env.example .env            # API keys for the live panels (optional)
@@ -39,42 +44,68 @@ npm run qc -- --only=a11y,links # or --skip=, --bail
 CHROME_PATH=/usr/bin/chromium npm run qc      # use a system Chrome instead of puppeteer's bundled one
 ```
 
-`npm run qc` runs nine steps in order and starts and stops the servers the browser steps need:
+## QC gate
 
-| step | what it asserts |
+`npm run qc` runs nine steps in this order. It starts and stops the servers that the browser steps need.
+
+| Step | What the step checks |
 |---|---|
-| `hugo:check` | the Hugo on PATH is the extended 0.168.0 that `build.sh` pins |
+| `hugo:check` | The Hugo on `PATH` is the extended 0.168.0 that `build.sh` pins |
 | `build` | `hugo --gc --minify` |
-| `links` | no broken internal link in either language |
-| `a11y` | axe-core WCAG 2.1 AA, desktop and phone, light and dark, both languages, balloon open, no reflow at 320px. Third-party requests are blocked, so the gate does not depend on the live APIs being up |
-| `csp` | the production CSP does not block the site's own scripts |
-| `smoke` | page behaviours: theme, cache, filters, cite panel, PIN gate, maths |
-| `filters` | works filtering and URL state, desktop and phone |
-| `balloon` | mobile navigation, keyboard traversal, focus return |
-| `audit` | layout at phone widths, palette and theme persistence |
+| `links` | No internal link is broken, in either language |
+| `a11y` | axe-core, WCAG 2.1 AA: desktop and phone, light and dark, both languages, balloon open, no reflow at 320 px. The step blocks third-party requests, so the live APIs do not affect it |
+| `csp` | The production CSP does not block the site's own scripts |
+| `smoke` | Page behaviour: theme, cache, filters, cite panel, PIN gate, maths |
+| `filters` | Works filtering and URL state, desktop and phone |
+| `balloon` | Mobile navigation, keyboard traversal, focus return |
+| `audit` | Layout at phone widths, palette and theme persistence |
 
-Every step runs even after an earlier failure, so one run reports everything that is wrong. The runner
-allocates its own ports, captures server output, restarts a server that dies mid-run and times each step out,
-so a failure is the site's fault rather than the harness's. CI (`.github/workflows/qc.yml`) runs the same
-command on every push. A separate weekly workflow runs `npm run extlinks`, which checks external links and
-the live APIs and only ever reports. `npm run marks:check` measures how faithfully the institution marks are
-rendered and is the evidence for their PNG output.
+The runner continues after a failed step, so one run shows all the problems. The runner also:
 
-`npm run a11y` fails on axe violations only. It prints axe's *incomplete* results separately, because axe
-cannot read the background behind SVG text or a pseudo element and pa11y would report those as errors;
-`npm run a11y:pa11y` still runs pa11y if you want its output. Deliberate exemptions live in
-`scripts/a11y.js` with a written justification each.
+- gets its own ports,
+- records the server output,
+- restarts a server that stops during the run,
+- stops a step that takes too long.
 
-Two mechanisms on this site look like access control and are not: the Simkl token is public and the PIN gate
-on the transcripts is a deterrent. Both are deliberate and recorded in `docs/accepted-risks.md`. Read that
-before putting anything sensitive behind either. Every gated document must carry
-`accepted_public_disclosure: true` in `data/protected_documents.yml`, or the build fails.
+Thus a failure comes from the site, not from the runner.
 
-University marks on work pages are third-party trademarks and are excluded from the site licence in the
-footer. Every entry in `data/institutions.yml` must record its `source` and `rights`, or the build fails.
+| Workflow or command | When | What it does |
+|---|---|---|
+| CI (`.github/workflows/qc.yml`) | Every push | Runs `npm run qc` |
+| `npm run extlinks` | Weekly workflow | Checks the external links and the live APIs. It only reports and never fails the build |
+| `npm run marks:check` | By hand | Measures how accurately the site renders the institution marks. Its result is the evidence for their PNG output |
 
-`docs/asset-policy.md` records an open decision about the 268 MB of binaries now in history.
+## Accessibility checks
 
-Content, data and static files are shared with the previous site (`content/`, `data/`, `i18n/`, `static/general`,
-`static/docs`); templates live in `layouts/`, styles in `assets/css/main.css`, browser modules in `static/js/`
-(documented in `docs/js-modules.md`).
+`npm run a11y` fails only on axe violations. It shows the *incomplete* axe results in a separate list. Axe cannot read the background behind SVG text or a pseudo element. pa11y reports those cases as errors, so the gate does not use pa11y. To see the pa11y output, run `npm run a11y:pa11y`. `scripts/a11y.js` lists each intentional exemption, with the reason for it.
+
+## Accepted risks
+
+Two parts of the site look like access control, but they are not:
+
+| Item | Fact |
+|---|---|
+| Simkl token | The token is public |
+| PIN gate on the transcripts | The gate only discourages a visitor; it does not protect the files |
+
+Both are intentional. `docs/accepted-risks.md` records them. Read that file before you put sensitive content behind either one. Each gated document must have `accepted_public_disclosure: true` in `data/protected_documents.yml`. If one does not, the build fails.
+
+## Institution marks
+
+The university marks on the work pages are third-party trademarks. The site licence in the footer does not include them. Each entry in `data/institutions.yml` must record its `source` and its `rights`. If one does not, the build fails.
+
+## Layout
+
+The previous site and this site use the same content, data and static files.
+
+| Path | Content | Shared with the previous site |
+|---|---|---|
+| `content/`, `data/`, `i18n/` | Pages, data files, translations | Yes |
+| `static/general`, `static/docs` | Static files | Yes |
+| `layouts/` | Templates | No |
+| `assets/css/main.css` | Styles | No |
+| `static/js/` | Browser modules (`docs/js-modules.md`) | No |
+
+## Open item
+
+The history holds 268 MB of binary files. `docs/asset-policy.md` records the decision about them, which is still open.
