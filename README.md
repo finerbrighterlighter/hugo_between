@@ -1,4 +1,20 @@
-# htunteza.com — hugo_between
+<p align="center">
+  <img src="docs/duck-between.svg" width="160" alt="The duck mascot cut down the middle: the left half in colour, the right half in grey">
+</p>
+
+<h1 align="center">hugo_between</h1>
+
+<p align="center">The source of htunteza.com: one page, two voices.</p>
+
+<p align="center">
+  <a href="https://gohugo.io/"><img src="https://img.shields.io/badge/hugo-0.168%20extended-FF4088?logo=hugo&logoColor=white" alt="Hugo 0.168 extended"></a>
+  <a href="wrangler.jsonc"><img src="https://img.shields.io/badge/hosting-Cloudflare%20Workers-F38020?logo=cloudflare&logoColor=white" alt="Hosting: Cloudflare Workers"></a>
+  <img src="https://img.shields.io/badge/languages-English%20%C2%B7%20Burmese-5b5f66" alt="Languages: English and Burmese">
+  <img src="https://img.shields.io/badge/a11y-WCAG%202.1%20AA-1b1d20" alt="Accessibility: WCAG 2.1 AA, checked by the QC gate">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-CC%20BY%204.0-1b1d20" alt="Licence: CC BY 4.0"></a>
+  <a href="https://htunteza.com"><img src="https://img.shields.io/badge/live-htunteza.com-8a5a0c" alt="Live: htunteza.com"></a>
+  <a href="https://github.com/finerbrighterlighter/hugo_between/commits"><img src="https://img.shields.io/github/last-commit/finerbrighterlighter/hugo_between" alt="Last commit"></a>
+</p>
 
 Personal website of Htun Teza, rebuilt in 2026 as an editorial two-voice page (see `docs/design.md`).
 Hugo 0.168 (pinned in `build.sh`), no theme, no build step beyond Hugo's own pipes. Hosted on Cloudflare
